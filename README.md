@@ -12,4 +12,4 @@ FunFleet 由 FarFarFun 维护。项目列表见 https://github.com/farfarfun 。
 
 ## 下载开发预览
 
-在 [集成工作流](https://github.com/farfarfun/funfleet-dev/actions/workflows/ci.yml) 选择成功的运行记录，下载页面底部的 Linux 和 Web 构件。解压到同一目录，赋予 funfleet 执行权限。当前仅支持单轮任务，不建议用于生产。
+在 [集成工作流](https://github.com/farfarfun/funfleet-dev/actions/workflows/ci.yml) 选择成功的运行记录，下载页面底部的 Linux 和 Web 构件。解压到同一目录，赋予 funfleet 执行权限。支持在原执行机续聊、排队、定时发送和取消。真实厂商适配仍在验证，不建议用于生产。详见[验收表](https://github.com/farfarfun/funfleet-dev/blob/master/docs/001-overview.md)。
