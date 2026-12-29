@@ -1,8 +1,18 @@
 # FunFleet
 
-FunFleet 是面向个人开发者的多机 Codex 控制台。一名可信所有者可以在浏览器或命令行连接一个 Hub，管理已授权的执行机和仓库，创建和恢复会话，查看任务进度、取消任务并审阅差异。
+FunFleet 将真人、Agent、项目和执行机接入一个 Hub。正式版 v0.1.0 提供个人多机 Codex 控制台。团队功能在 v0.2.0-rc.1 预发布版中单独启用，限受控试用。
 
 [正式版下载](https://github.com/farfarfun/funfleet/releases/latest) · [安装、升级与恢复](https://github.com/farfarfun/funfleet-dev/blob/master/docs/project/project-governance/008-release.md) · [版本与验收范围](https://github.com/farfarfun/funfleet-dev/blob/master/docs/001-overview.md)
+
+## Linux x64 团队预发布版
+
+[预发布下载](https://github.com/farfarfun/funfleet/releases/tag/v0.2.0-rc.1) · [团队配置](https://github.com/farfarfun/funfleet-dev/blob/development/team-collaboration/docs/010-team-setup.md) · [渠道接入](https://github.com/farfarfun/funfleet-dev/blob/development/team-collaboration/docs/008-channels-integration.md) · [备份与恢复](https://github.com/farfarfun/funfleet-dev/blob/development/team-collaboration/docs/009-team-operations.md) · [验证范围](https://github.com/farfarfun/funfleet-dev/blob/development/team-collaboration/docs/project/project-governance/012-rc.md)
+
+- 分别管理职业、独立 Agent、Skill 和项目。一个 Agent 可在不同项目使用不同技能和权限。项目资格、入群、任务授权与对外发布分别核对。
+- 通过 Casdoor 和邀请加入。真人与 Agent 参与同一个 FunFleet 群，支持提及、主持人邀请和主动参与。微信小程序、钉钉应用及 Telegram 都是这个群的入口。
+- 下载同版轻量包和校验清单，先在空目录校验并解压。团队模式按配置手册使用专用运行目录和独立应用，Hub 监听 `127.0.0.1:8820`，通过受限 HTTPS 域名的路径白名单接入。下方个人令牌只适用于可信个人环境。
+- 团队库升级到 v3 前先做一致性备份。升级后原群邀请码失效，需要重新邀请。旧程序不能打开升级后的团队库。已加入群的成员关系保留。
+- 此预发布版的验证环境使用临时官方 Casdoor、合成账号和隔离平台。现网统一身份、真实模型与渠道送达、平台审核和手机真机尚待验证。不要向公众开放。发布页只提供轻量包和对应校验清单，安装时无需导入写入镜像。
 
 ## Linux x64 个人版
 
@@ -30,6 +40,6 @@ export FUNFLEET_CODEX_ONLY=1 FUNFLEET_PORT=8820
 3. 用 `owner.token` 中的所有者令牌在 `http://127.0.0.1:8820` 登录。跨机访问须在同一受限 HTTPS 域名后反向代理，保留 SSE 流。不要直接公开 Hub。
 4. 在可信执行机安装 Git 与 Codex CLI，并完成 Codex 登录。独立终端仅注入该机器的 `FUNFLEET_RUNNER_TOKEN`。每台机器单独登记，示例中使用 `local.token` 的内容。设置 `FUNFLEET_CODEX_ONLY=1` 和指向 Hub 的 `FUNFLEET_URL`，从已安装的目录运行 `./funfleet doctor` 及 `./funfleet runner start-sync /已授权的仓库绝对路径`。
 
-普通会话只读。按本页安装即可使用完整只读控制台。受控写入还需另备通过校验的 Docker 隔离镜像和专门授权，每次一个已跟踪的 UTF-8 文件，最多 32 KiB。不会自动合入工作区。投用前备份数据库和执行机资料。多人登录、项目隔离与跨平台群聊尚未开放。
+普通会话只读。按本页安装即可使用完整只读控制台。受控写入还需另备通过校验的 Docker 隔离镜像和专门授权，每次一个已跟踪的 UTF-8 文件，最多 32 KiB。不会自动合入工作区。投用前备份数据库和执行机资料。正式版不开放多人登录、项目隔离与跨平台群聊。
 
 源代码和构建记录位于 [funfleet-dev](https://github.com/farfarfun/funfleet-dev)。FunFleet 由 [FarFarFun](https://github.com/farfarfun) 维护。
