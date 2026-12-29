@@ -1,15 +1,33 @@
-# funfleet
+# FunFleet
 
-FunFleet 产品入口，提供多机智能体控制台的安装说明和版本下载指引。该组件随 FunFleet 联合工作区固定版本，当前属于早期开发预览。
+FunFleet 是面向个人开发者的多机 Codex 控制台。一名可信所有者可以在浏览器或命令行连接一个 Hub，管理已授权的执行机和仓库，创建和恢复会话，查看任务进度、取消任务并审阅差异。
 
-## 使用
+[正式版下载](https://github.com/farfarfun/funfleet/releases/latest) · [安装、升级与恢复](https://github.com/farfarfun/funfleet-dev/blob/master/docs/project/project-governance/008-release.md) · [版本与验收范围](https://github.com/farfarfun/funfleet-dev/blob/master/docs/001-overview.md)
 
-请从 [funfleet-dev](https://github.com/farfarfun/funfleet-dev) 递归检出所有组件，按照主仓库说明使用 GitHub Actions 构建的同一版本控制台和执行程序。开发机需预先安装并登录 Codex 或 Claude Code，控制台和执行端分别使用独立凭据。请仅接入可信机器和项目，避免将密钥写入仓库。
+## Linux x64 个人版
 
-## 关于组织
+优先使用带有 `service funfleet` 的 [FunDeploy](https://github.com/farfarfun/fundeploy) 管理 Hub。若已安装的 FunDeploy 尚未提供该命令，请按以下步骤使用正式附件。所有启动命令都要在可信的普通用户下执行。
 
-FunFleet 由 FarFarFun 维护。项目列表见 https://github.com/farfarfun 。
+1. 从同一版本的 Release 下载 `funfleet-linux-x64.tar.gz` 和 `SHA256SUMS`。对照发布说明中的 SHA-256 核对下载内容。轻量包包含 Hub、CLI 和 Web。可选写入镜像和安装器位于 `funfleet-linux-x64-bundle.zip`。
+2. 在全新的私有目录执行下面的命令。保存生成的两份独立令牌，避免写入历史、公开日志或代码仓库。
 
-## 下载开发预览
+```bash
+set -euo pipefail
+umask 077
+grep '  funfleet-linux-x64.tar.gz$' SHA256SUMS | sha256sum --check --strict
+mkdir funfleet-home
+tar -xzf funfleet-linux-x64.tar.gz -C funfleet-home
+cd funfleet-home
+export FUNFLEET_TOKEN="$(openssl rand -hex 32)"
+export FUNFLEET_RUNNERS="$(printf '{"local":"%s"}' "$(openssl rand -hex 32)")"
+export FUNFLEET_CODEX_ONLY=1 FUNFLEET_PORT=8820
+# 启动前将两个令牌分别存入可信凭据存储，重启时复用。
+./funfleet hub
+```
 
-在 [集成工作流](https://github.com/farfarfun/funfleet-dev/actions/workflows/ci.yml) 选择成功的运行记录，下载页面底部的 Linux 和 Web 构件。解压到同一目录，赋予 funfleet 执行权限。支持在原执行机续聊、排队、定时发送和取消。真实厂商适配仍在验证，不建议用于生产。详见[验收表](https://github.com/farfarfun/funfleet-dev/blob/master/docs/001-overview.md)。
+3. 用所有者令牌在 `http://127.0.0.1:8820` 登录。跨机访问须在同一受限 HTTPS 域名后反向代理，保留 SSE 流。不要直接公开 Hub。
+4. 在可信执行机安装 Git 与 Codex CLI，并完成 Codex 登录。独立终端仅注入该机器的 `FUNFLEET_RUNNER_TOKEN`。每台机器单独登记，示例中使用 `local` 对应的值。设置 `FUNFLEET_CODEX_ONLY=1` 和指向 Hub 的 `FUNFLEET_URL`，从已安装的目录运行 `./funfleet doctor` 及 `./funfleet runner start-sync /已授权的仓库绝对路径`。
+
+普通会话只读。可选写入仅限专门授权的 Docker 隔离副本，每次一个已跟踪的 UTF-8 文件，最多 32 KiB。不会自动合入工作区。投用前备份数据库和执行机资料。多人登录、项目隔离与跨平台群聊尚未开放。
+
+源代码和构建记录位于 [funfleet-dev](https://github.com/farfarfun/funfleet-dev)。FunFleet 由 [FarFarFun](https://github.com/farfarfun) 维护。
