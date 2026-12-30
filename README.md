@@ -14,7 +14,9 @@ FunFleet 将真人、Agent、项目和执行机接入一个 Hub。v0.2.0 默认�
 - 团队库升级到 v4 前先做一致性备份。v1 或 v2 升级后原群邀请码失效，需要重新邀请。项目所有者可以限定获准的模型、讨论服务和执行服务。旧程序不能打开升级后的团队库。已加入群的成员关系保留。
 - 团队模式的验证环境使用临时官方 Casdoor、合成账号和隔离平台。现网统一身份、真实模型与渠道送达、平台审核和手机真机尚待验证。不要向公众开放。发布页只提供轻量包和对应校验清单，安装时无需导入写入镜像。
 
-## Linux x64 个人版
+## Linux x64 与 macOS 个人版
+
+macOS 用户请按处理器选择 [Apple Silicon 或 Intel 安装包](https://github.com/farfarfun/funfleet-dev/blob/master/docs/project/project-governance/008-release.md#macos-个人版)。支持 Hub、Web、CLI 与只读 Runner，受控写入需使用独立 Linux 执行机。以下命令用于 Linux x64。
 
 优先使用带有 `service funfleet` 的 [FunDeploy](https://github.com/farfarfun/fundeploy) 管理 Hub。若已安装的 FunDeploy 尚未提供该命令，请按以下步骤使用正式附件。所有启动命令都要在可信的普通用户下执行。
 
