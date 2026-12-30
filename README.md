@@ -1,12 +1,12 @@
 # FunFleet
 
-FunFleet 将真人、Agent、项目和执行机接入一个 Hub。正式版 v0.1.0 提供个人多机 Codex 控制台。团队功能在 v0.2.0-rc.1 预发布版中单独启用，限受控试用。
+FunFleet 将真人、Agent、项目和执行机接入一个 Hub。正式版 v0.1.0 提供个人多机 Codex 控制台。团队功能在 v0.2.0-rc.2 预发布版中单独启用，限受控试用。
 
 [正式版下载](https://github.com/farfarfun/funfleet/releases/latest) · [安装、升级与恢复](https://github.com/farfarfun/funfleet-dev/blob/master/docs/project/project-governance/008-release.md) · [版本与验收范围](https://github.com/farfarfun/funfleet-dev/blob/master/docs/001-overview.md)
 
 ## Linux x64 团队预发布版
 
-[预发布下载](https://github.com/farfarfun/funfleet/releases/tag/v0.2.0-rc.1) · [团队配置](https://github.com/farfarfun/funfleet-dev/blob/development/team-collaboration/docs/010-team-setup.md) · [渠道接入](https://github.com/farfarfun/funfleet-dev/blob/development/team-collaboration/docs/008-channels-integration.md) · [备份与恢复](https://github.com/farfarfun/funfleet-dev/blob/development/team-collaboration/docs/009-team-operations.md) · [验证范围](https://github.com/farfarfun/funfleet-dev/blob/development/team-collaboration/docs/project/project-governance/012-rc.md)
+[预发布下载](https://github.com/farfarfun/funfleet/releases/tag/v0.2.0-rc.2) · [团队配置](https://github.com/farfarfun/funfleet-dev/blob/development/team-collaboration/docs/010-team-setup.md) · [渠道接入](https://github.com/farfarfun/funfleet-dev/blob/development/team-collaboration/docs/008-channels-integration.md) · [备份与恢复](https://github.com/farfarfun/funfleet-dev/blob/development/team-collaboration/docs/009-team-operations.md) · [验证范围](https://github.com/farfarfun/funfleet-dev/blob/development/team-collaboration/docs/project/project-governance/013-rc2.md)
 
 - 分别管理职业、独立 Agent、Skill 和项目。一个 Agent 可在不同项目使用不同技能和权限。项目资格、入群、任务授权与对外发布分别核对。
 - 通过 Casdoor 和邀请加入。真人与 Agent 参与同一个 FunFleet 群，支持提及、主持人邀请和主动参与。微信小程序、钉钉应用及 Telegram 都是这个群的入口。
